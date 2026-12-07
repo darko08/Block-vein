@@ -1,0 +1,144 @@
+{
+  "saveVersion": 1,
+  "api": {
+    "base": "https://mempool.space/api/v1",
+    "socket": "wss://mempool.space/api/v1/ws",
+    "pollSeconds": 30,
+    "retrySeconds": [5, 15, 60],
+    "staleSocketSeconds": 150
+  },
+  "assay": {
+    "avgWindow": 30,
+    "maxWeight": 4000000,
+    "copper": { "base": 30, "min": 5, "max": 90 },
+    "iron": { "base": 12, "min": 1 },
+    "gold": { "base": 4, "min": 1, "max": 15 },
+    "silver": { "amount": 4, "fastMinutes": 5 },
+    "deepVeinMinutes": 30,
+    "maxGapMinutes": 120,
+    "coalWhenEmpty": 20,
+    "luckyDivisor": 32,
+    "milestoneEvery": 1000,
+    "epochEvery": 2016,
+    "halvingEvery": 210000
+  },
+  "poolGems": {
+    "foundryusa": { "gem": "topaz", "n": 1 },
+    "antpool": { "gem": "jade", "n": 1 },
+    "f2pool": { "gem": "amber", "n": 2 },
+    "viabtc": { "gem": "garnet", "n": 2 },
+    "marapool": { "gem": "onyx", "n": 2 },
+    "spiderpool": { "gem": "amethyst", "n": 2 },
+    "secpool": { "gem": "amethyst", "n": 2 },
+    "ocean": { "gem": "sapphire", "n": 3 },
+    "unknown": { "gem": "quartz", "n": 1 },
+    "_other": { "gem": "amethyst", "n": 2 }
+  },
+  "ores": {
+    "copper": { "name": "Copper", "color": "#e07a3c", "hint": "many transactions" },
+    "iron": { "name": "Iron", "color": "#a9b0b8", "hint": "full block" },
+    "gold": { "name": "Gold", "color": "#ffcf3f", "hint": "high fees" },
+    "silver": { "name": "Silver", "color": "#e8eef5", "hint": "fast block, under 5 min" },
+    "coal": { "name": "Coal", "color": "#4a4a4a", "hint": "empty block" },
+    "topaz": { "name": "Topaz", "color": "#ffa733", "hint": "mined by Foundry USA", "gem": true },
+    "jade": { "name": "Jade", "color": "#3fd07a", "hint": "mined by AntPool", "gem": true },
+    "amber": { "name": "Amber", "color": "#ff8a1f", "hint": "mined by F2Pool", "gem": true },
+    "garnet": { "name": "Garnet", "color": "#d8334a", "hint": "mined by ViaBTC", "gem": true },
+    "onyx": { "name": "Onyx", "color": "#6b6478", "hint": "mined by MARA", "gem": true },
+    "amethyst": { "name": "Amethyst", "color": "#b46bff", "hint": "mined by a smaller pool", "gem": true },
+    "sapphire": { "name": "Sapphire", "color": "#3f8cff", "hint": "mined by OCEAN", "gem": true },
+    "quartz": { "name": "Quartz", "color": "#dfe6ee", "hint": "unknown miner", "gem": true },
+    "diamond": { "name": "Lucky diamond", "color": "#bfeaff", "hint": "rare hash, about 1 block in 32" },
+    "milestone": { "name": "Milestone crystal", "color": "#7dffd0", "hint": "only at a height ×1000" },
+    "epoch": { "name": "Epoch quartz", "color": "#ffe9a8", "hint": "only at a difficulty change" },
+    "halving": { "name": "Halving stone", "color": "#ffb347", "hint": "only in a halving block" },
+    "satoshite": { "name": "Satoshite", "color": "#58e0d0", "hint": "below the halving, from height 1,050,000" },
+    "genesis": { "name": "Genesis crystal", "color": "#ff9a2e", "hint": "at the bottom of the season shaft" }
+  },
+  "cave": {
+    "cols": 9,
+    "rowsPerLayer": 10,
+    "layers": [
+      { "name": "Dirt", "tier": 1, "hp": 2 },
+      { "name": "Stone", "tier": 2, "hp": 2 },
+      { "name": "Hard rock", "tier": 3, "hp": 3 },
+      { "name": "Deep rock", "tier": 4, "hp": 3 }
+    ],
+    "halvingUnlockHeight": 1050000,
+    "halvingLayer": { "name": "Halving depth", "tier": 4, "hp": 3 },
+    "satoshitePerCave": 3,
+    "placement": {
+      "copper": { "1": 2, "2": 1 },
+      "iron": { "1": 1 },
+      "coal": { "1": 2, "2": 1 },
+      "gold": { "2": 2, "3": 1, "4": 1 },
+      "silver": { "2": 2, "3": 1 }
+    },
+    "gemLayers": { "3": 2, "4": 1 },
+    "gemOutcrop": { "layer": 2, "count": 1 },
+    "diamondPocket": { "layer": 4, "tier": 3 },
+    "lampRadius": 1,
+    "lampTwoRadius": 2
+  },
+  "swing": {
+    "periodMs": [1300, 1180, 1060, 940, 880],
+    "goldZone": 0.17
+  },
+  "tools": {
+    "basic": { "name": "Basic pick", "tier": 1, "recipe": {}, "durability": 0, "icon": "item_pick_basic" },
+    "iron": { "name": "Iron pick", "tier": 2, "recipe": { "bar_iron": 4, "bar_copper": 2 }, "durability": 120, "icon": "item_pick_iron" },
+    "drill": { "name": "Gold-edged drill", "tier": 3, "recipe": { "bar_iron": 6, "bar_gold": 3, "cut_any": 1 }, "durability": 200, "icon": "item_drill_gold" },
+    "diamond": { "name": "Diamond bit", "tier": 4, "recipe": { "bar_iron": 8, "bar_gold": 4, "ore_diamond": 1 }, "durability": 300, "icon": "item_drill_diamond" }
+  },
+  "lamp": { "name": "Lamp II", "recipe": { "bar_copper": 2, "cut_amber|cut_topaz": 1 }, "durability": 500, "icon": "item_lamp_two" },
+  "smelter": {
+    "ratio": 3,
+    "seconds": { "copper": 30, "iron": 60, "silver": 90, "gold": 150, "satoshite": 180 }
+  },
+  "cutter": { "seconds": 45 },
+  "buildings": {
+    "smelter": {
+      "name": "Smelter",
+      "levels": [
+        { "slots": 2, "speed": 1, "text": "2 furnaces" },
+        { "slots": 3, "speed": 0.85, "text": "3 furnaces, 15% faster", "cost": { "ore_copper|ore_coal": 30, "bar_iron": 3 } },
+        { "slots": 4, "speed": 0.7, "text": "4 furnaces, 30% faster", "cost": { "bar_copper": 10, "bar_iron": 8, "bar_gold": 2 } }
+      ]
+    },
+    "forge": {
+      "name": "Forge",
+      "levels": [
+        { "durability": 1, "text": "normal tools" },
+        { "durability": 1.25, "text": "tools last 25% longer", "cost": { "bar_iron": 6, "bar_copper": 6 } },
+        { "durability": 1.5, "text": "tools last 50% longer", "cost": { "bar_iron": 12, "bar_gold": 5, "bar_silver": 2 } }
+      ]
+    },
+    "cutter": {
+      "name": "Gem cutter",
+      "levels": [
+        { "slots": 1, "speed": 1, "text": "1 wheel" },
+        { "slots": 2, "speed": 0.75, "text": "2 wheels, 25% faster", "cost": { "bar_copper": 6, "bar_silver": 2 } }
+      ]
+    },
+    "bunks": {
+      "name": "Bunks",
+      "levels": [
+        { "crew": 0, "text": "no crew yet" },
+        { "crew": 1, "text": "1 crew miner", "cost": { "ore_copper|ore_coal": 40, "bar_iron": 3 } },
+        { "crew": 2, "text": "2 crew miners", "cost": { "bar_copper": 12, "bar_iron": 8, "bar_silver": 2 } },
+        { "crew": 3, "text": "3 crew miners", "cost": { "bar_iron": 14, "bar_gold": 4, "bar_silver": 4 } }
+      ]
+    }
+  },
+  "crew": { "secondsPerTile": 20 },
+  "season": {
+    "blocks": 2016,
+    "shaftBaseLevels": 40,
+    "levelsPerPercent": 2,
+    "minLevels": 20,
+    "maxLevels": 80,
+    "tier": 4,
+    "hp": 3
+  },
+  "missedVeinSeconds": 60
+}
